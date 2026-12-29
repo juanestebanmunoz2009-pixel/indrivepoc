@@ -6,14 +6,16 @@
 <title>Bridge callback dump — H1 security research (own account)</title>
 </head>
 <body style="font-family:monospace;background:#111;color:#0f0;padding:12px;white-space:pre-wrap;word-break:break-all">
-<h3 style="color:#0f0">SECURITY TEST — bridge callback dump (H1 research, own account)</h3>
+<h3 style="color:#0f0">SECURITY TEST — bridge callback dump v2 (H1 research, own account)</h3>
 <div id="log">Waiting 3s before first call...</div>
 <script>
 function log(s){ document.getElementById('log').textContent += "\n" + s; }
-window.callWebView = function(r){ log("CALLBACK >>> " + r); };
+window.callWebView = function(o){
+  try { log("CALLBACK >>> " + (typeof o === "string" ? o : JSON.stringify(o))); }
+  catch(e){ log("CALLBACK raw: " + o); }
+};
 var actions = [
-  {action:"request_get_loyalty_screen", data:{request_id:"dump-get-loyalty"}},
-  {action:"get_topup_payload", data:{}},
+  {action:"request_get_loyalty_screen", data:{request_id:"dump2-loyalty"}},
   {action:"get_acdc", data:{}},
   {action:"get_shield_session_id", data:{}}
 ];
